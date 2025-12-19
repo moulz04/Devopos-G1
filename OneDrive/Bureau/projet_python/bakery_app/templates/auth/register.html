@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{% if is_manager %}Ajouter Gestionnaire{% else %}Inscription{% endif %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white text-center">
+                <i class="fas fa-user-plus fa-2x mb-2"></i>
+                <h4>{% if is_manager %}Ajouter un Gestionnaire{% else %}Inscription Propriétaire{% endif %}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.username.label }}</label>
+                        {{ form.username(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.password.label }}</label>
+                        {{ form.password(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.bakery_name.label }}</label>
+                        {{ form.bakery_name(class="form-control", readonly=is_manager) }}
+                        {% if is_manager %}
+                        <small class="text-muted">Boulangerie liée à votre compte propriétaire.</small>
+                        {% endif %}
+                    </div>
+                    {% if not is_manager %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.super_pass.label }}</label>
+                        {{ form.super_pass(class="form-control") }}
+                        <small class="text-muted">Super mot de passe requis</small>
+                    </div>
+                    {% endif %}
+                    {{ form.submit(class="btn btn-success w-100") }}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

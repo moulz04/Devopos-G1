@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Ajouter Vente{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header"><i class="fas fa-shopping-cart me-2"></i>Ajouter Vente</div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Nom Client</label>
+                <input type="text" class="form-control" name="client_name" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Produit</label>
+                <select class="form-control" name="product_id" required>
+                    {% for product in products %}
+                    <option value="{{ product.id }}">{{ product.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Quantité</label>
+                <input type="number" class="form-control" name="quantity" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Prix Unitaire (CFA)</label>
+                <input type="number" class="form-control" name="unit_price" step="0.01" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-control" name="date" required>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Ajouter</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

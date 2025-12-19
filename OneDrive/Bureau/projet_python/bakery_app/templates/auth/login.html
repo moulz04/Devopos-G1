@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <i class="fas fa-sign-in-alt fa-2x mb-2"></i>
+                <h4>Connexion</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label class="form-label">Rôle</label>
+                        <select name="role" class="form-select" required>
+                            <option value="">Choisir un rôle...</option>
+                            <option value="owner">Propriétaire</option>
+                            <option value="manager">Gestionnaire</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.username.label }}</label>
+                        {{ form.username(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.password.label }}</label>
+                        {{ form.password(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.bakery_name.label }}</label>
+                        {{ form.bakery_name(class="form-control") }}
+                    </div>
+                    {{ form.submit(class="btn btn-primary w-100") }}
+                </form>
+                <hr>
+                <p class="text-center">Pas de compte propriétaire ? <a href="{{ url_for('register') }}">S'inscrire en tant que propriétaire</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

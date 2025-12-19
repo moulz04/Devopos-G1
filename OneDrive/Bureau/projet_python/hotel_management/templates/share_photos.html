@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Partager Photos - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<h2><i class="bi bi-whatsapp"></i> Partager les photos de {{ room.name }}</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Numéro WhatsApp</label>
+        <input type="text" name="phone_number" class="form-control" placeholder="+1234567890" required>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-whatsapp"></i> Envoyer via WhatsApp</button>
+    <a href="{{ url_for('rooms') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+</form>
+<div class="mt-3">
+    <h4>Photos</h4>
+    {% if room.photos %}
+        {% for photo in room.photos.split(',') %}
+        <img src="{{ url_for('static', filename=photo.split('static/')[1]) }}" alt="Photo" style="max-width: 200px; margin-right: 10px;">
+        {% endfor %}
+    {% else %}
+        <p>Aucune photo disponible.</p>
+    {% endif %}
+</div>
+{% endblock %}

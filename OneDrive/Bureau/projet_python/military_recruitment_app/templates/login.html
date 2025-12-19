@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2><i class="bi bi-box-arrow-in-right"></i> Connexion</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label for="identifier" class="form-label">Identifiant (Username pour Manager / Téléphone pour Responsable)</label>
+        <input type="text" class="form-control" id="identifier" name="identifier" required>
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input type="password" class="form-control" id="password" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-box-arrow-in-right"></i> Se connecter</button>
+</form>
+{% endblock %}

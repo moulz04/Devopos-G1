@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Accueil - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<h2><i class="bi bi-house"></i> Tableau de bord</h2>
+<div class="row">
+    <div class="col-md-6">
+        <h3>Chambres</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Nombre de chambres</th>
+                    <th>Prix par nuit (FCFA)</th>
+                    <th>Étage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in rooms %}
+                <tr>
+                    <td>{{ room.name }}</td>
+                    <td>{{ room.num_rooms }}</td>
+                    <td>{{ room.price_per_night | cfa }}</td>
+                    <td>{{ room.floor }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">Aucune chambre disponible.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('rooms') }}" class="btn btn-primary"><i class="bi bi-door-open"></i> Gérer les chambres</a>
+    </div>
+    <div class="col-md-6">
+        <h3>Désignations récentes</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Chambre</th>
+                    <th>Client</th>
+                    <th>Date de début</th>
+                    <th>Date de fin</th>
+                    <th>Coût total (FCFA)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for designation, room_name in designations %}
+                <tr>
+                    <td>{{ room_name }}</td>
+                    <td>{{ designation.client_name }}</td>
+                    <td>{{ designation.start_date | date }}</td>
+                    <td>{{ designation.end_date | date }}</td>
+                    <td>{{ designation.total_cost | cfa }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">Aucune désignation disponible.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('designations') }}" class="btn btn-primary"><i class="bi bi-calendar-check"></i> Gérer les désignations</a>
+    </div>
+</div>
+{% endblock %}

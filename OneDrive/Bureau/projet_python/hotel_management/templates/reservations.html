@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Réservations - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<h2><i class="bi bi-calendar-event"></i> Gestion des réservations</h2>
+<form method="POST" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-label">Chambre</label>
+            <select name="room_id" class="form-control" required>
+                <option value="">Sélectionner une chambre</option>
+                {% for room in rooms %}
+                <option value="{{ room.id }}" {% if form_data.room_id == room.id %}selected{% endif %}>{{ room.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Nom du client</label>
+            <input type="text" name="client_name" class="form-control" value="{{ form_data.client_name if form_data else '' }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Numéro de téléphone</label>
+            <input type="text" name="phone_number" class="form-control" value="{{ form_data.phone_number if form_data else '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Date de début</label>
+            <input type="date" name="start_date" class="form-control" value="{{ form_data.start_date if form_data else '' }}" required>
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-md-3">
+            <label class="form-label">Date de fin</label>
+            <input type="date" name="end_date" class="form-control" value="{{ form_data.end_date if form_data else '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Nombre de nuits</label>
+            <input type="number" name="duration_value" class="form-control" value="{{ form_data.duration_value if form_data else '' }}" min="1">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Statut</label>
+            <div class="form-check">
+                <input class="form backlight-lightcheck-input" type="checkbox" name="is_active" id="is_active" {% if form_data and form_data.is_active == 'on' or not form_data %}checked{% endif %}>
+                <label class="form-check-label" for="is_active">Réservation active</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Envoyer confirmation WhatsApp</label>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="send_whatsapp" id="send_whatsapp" {% if form_data and form_data.send_whatsapp == 'on' %}checked{% endif %}>
+                <label class="form-check-label" for="send_whatsapp">Envoyer</label>
+            </div>
+        </div>
+    </div>
+    {% if conflict %}
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="force_booking" id="force_booking">
+                <label class="form-check-label" for="force_booking">Forcer la réservation malgré le conflit</label>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-plus"></i> Ajouter</button>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Chambre</th>
+            <th>Client</th>
+            <th>Téléphone</th>
+            <th>Date de début</th>
+            <th>Date de fin</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reservation, room_name in reservations %}
+        <tr>
+            <td>{{ room_name }}</td>
+            <td>{{ reservation.client_name }}</td>
+            <td>{{ reservation.phone_number or 'N/A' }}</td>
+            <td>{{ reservation.start_date | date }}</td>
+            <td>{{ reservation.end_date | date }}</td>
+            <td>{{ 'Active' if reservation.is_active else 'Inactive' }}</td>
+            <td>
+                <a href="{{ url_for('edit_reservation', id=reservation.id) }}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i> Modifier</a>
+                <a href="{{ url_for('delete_reservation', id=reservation.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette réservation ?');"><i class="bi bi-trash"></i> Supprimer</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7">Aucune réservation disponible.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

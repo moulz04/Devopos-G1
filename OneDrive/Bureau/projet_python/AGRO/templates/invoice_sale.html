@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Facture de Vente #{{ sale.invoice_number }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mt-5">
+            <div class="card-body">
+                <div class="invoice-details">
+                   
+            <p><b>FRAISEN </b><br>adresse: bayakh, route km 50 <br>Téléphone: (+221)778872525 <br>Mail: reseaufraisen@gmail.com </p>
+            
+        </div>
+                <h2 class="card-title text-center"><strong> Facture de Vente</strong></h2>
+                
+                <hr>
+                <p><strong>Nom:</strong>...................................................</p>
+                <p><strong>Numéro de Facture :</strong> {{ sale.invoice_number }}</p>
+                <p><strong>Client :</strong> {{ sale.client_name }}</p>
+                <p><strong>Produit :</strong> {{ sale.product.name }}</p>
+                <p><strong>Quantité :</strong> {{ sale.quantity }}</p>
+                <p><strong>Prix unitaire :</strong> {{ sale.unit_price }} CFA</p>
+                <p><strong>Prix total :</strong> {{ sale.total_price }} CFA</p>
+                <p><strong>Date :</strong> {{ format_date(sale.sale_date) }}</p>
+                <hr>
+                <div class="text-center">
+                    <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Imprimer</button>
+                    <a href="{{ url_for('sales') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Retour</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

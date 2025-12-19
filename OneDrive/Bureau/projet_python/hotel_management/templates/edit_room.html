@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Modifier Chambre - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<h2><i class="bi bi-pencil"></i> Modifier la chambre {{ room.name }}</h2>
+<form method="POST" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-label">Nom</label>
+            <input type="text" name="name" class="form-control" value="{{ room.name }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Nombre de chambres</label>
+            <input type="number" name="num_rooms" class="form-control" value="{{ room.num_rooms }}" required min="1">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Prix par nuit (FCFA)</label>
+            <input type="number" name="price_per_night" class="form-control" value="{{ room.price_per_night }}" required min="0" step="0.01">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Étage</label>
+            <input type="number" name="floor" class="form-control" value="{{ room.floor }}" required>
+        </div>
+    </div>
+    <div class="mb-3 mt-3">
+        <label class="form-label">Photos actuelles</label><br>
+        {% if room.photos %}
+            {% for photo in room.photos.split(',') %}
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="remove_photos" value="{{ photo }}">
+                <img src="{{ url_for('static', filename=photo.split('static/')[1]) }}" alt="Photo" style="max-width: 100px; margin-right: 5px;">
+            </div>
+            {% endfor %}
+        {% else %}
+            Aucune photo
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Ajouter de nouvelles photos</label>
+        <input type="file" name="photos" class="form-control" multiple accept="image/*">
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Enregistrer</button>
+    <a href="{{ url_for('rooms') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+</form>
+{% endblock %}

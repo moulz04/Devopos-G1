@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Désignations - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<h2><i class="bi bi-calendar-check"></i> Gestion des désignations</h2>
+<form method="POST" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-label"  style="color: blue;"><strong>Chambre</strong></label>
+            <select name="room_id" class="form-control" required>
+                <option value="">Sélectionner une chambre</option>
+                {% for room in rooms %}
+                <option value="{{ room.id }}">{{ room.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <span>  <br></span>
+
+        <div class="col-md-3">
+            <label class="form-label"  style="color: blue;"><strong>Forfait (optionnel)</strong></label>
+            <select name="package_id" class="form-control">
+                <option value="">Aucun forfait</option>
+                {% for package in packages %}
+                <option value="{{ package.id }}">{{ package.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <span>  <br></span>
+        <div class="col-md-3">
+            <label class="form-label"  style="color: blue;"><strong>Nom du client</strong></label>
+            <input type="text" name="client_name" class="form-control" required>
+        </div>
+
+        <span>  <br></span>
+
+        <div class="col-md-3">
+            <label class="form-label"  style="color: blue;"><strong>Date de début</strong></label>
+            <input type="date" name="start_date" class="form-control" required>
+        </div>
+    </div>
+
+    <span>  <br></span>
+
+    <div class="row mt-3">
+        <div class="col-md-3">
+            <label class="form-label" style="color: blue;"><strong>Type de durée</strong></label>
+            <select name="duration_type" class="form-control" required>
+                <option value="nights">Nuits</option>
+                <option value="week">Semaine</option>
+                <option value="month">Mois</option>
+            </select>
+        </div>
+
+        <span>  <br></span>
+
+        <div class="col-md-3">
+            <label class="form-label"  style="color: blue;"><strong>Nombre de nuits</strong></label>
+            <input type="number" name="duration_value" class="form-control" min="1">
+        </div>
+
+        <span>  <br></span>
+
+        <div class="col-md-3">
+            <label class="form-label"  style="color: blue;"><strong>Date de fin</strong></label>
+            <input type="date" name="end_date" class="form-control">
+        </div>
+
+        <span>  <br></span>
+
+        <div class="col-md-3">
+            <label class="form-label"  style="color: blue;"><strong>Coût total (FCFA)</strong></label>
+            <input type="number" name="total_cost" class="form-control" min="0" step="0.01">
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-plus"></i> Ajouter</button>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th  style="color: blue;">Chambre</th>
+            <th  style="color: blue;">Client</th>
+            <th  style="color: blue;">Date de début</th>
+            <th  style="color: blue;">Date de fin</th>
+            <th  style="color: blue;">Coût total (FCFA)</th>
+            <th  style="color: blue;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for designation, room_name in designations %}
+        <tr>
+            <td>{{ room_name }}</td>
+            <td>{{ designation.client_name }}</td>
+            <td>{{ designation.start_date | date }}</td>
+            <td>{{ designation.end_date | date }}</td>
+            <td>{{ designation.total_cost | cfa }}</td>
+            <td>
+                <a href="{{ url_for('edit_designation', id=designation.id) }}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i> Modifier</a>
+                <a href="{{ url_for('delete_designation', id=designation.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette désignation ?');"><i class="bi bi-trash"></i> Supprimer</a>
+                <a href="{{ url_for('print_receipt', id=designation.id) }}" class="btn btn-info btn-sm"><i class="bi bi-printer"></i> Reçu</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">Aucune désignation disponible.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

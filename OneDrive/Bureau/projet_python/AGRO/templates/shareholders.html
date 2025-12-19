@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Actionnaires{% endblock %}
+
+{% block content %}
+<h1 class="text-center my-4"><i class="fas fa-user-tie"></i> Gestion des Actionnaires</h1>
+
+<!-- Formulaire de recherche -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h3 class="card-title">Rechercher des Actionnaires</h3>
+        <form method="GET" class="row g-3">
+            <div class="col-md-3">
+                <label for="phone_filter" class="form-label">Numéro de Téléphone</label>
+                <input type="text" class="form-control" id="phone_filter" name="phone_filter" value="{{ phone_filter or '' }}" placeholder="Ex: 78 777 77 77">
+            </div>
+            <div class="col-md-3">
+                <label for="address_filter" class="form-label">Adresse</label>
+                <input type="text" class="form-control" id="address_filter" name="address_filter" value="{{ address_filter or '' }}" placeholder="Ex: Fatick">
+            </div>
+            <div class="col-md-3">
+                <label for="gain_percentage_filter" class="form-label">Pourcentage de Gain</label>
+                <input type="number" step="0.01" class="form-control" id="gain_percentage_filter" name="gain_percentage_filter" value="{{ gain_percentage_filter or '' }}" placeholder="Ex: 50 %">
+            </div>
+            <div class="col-md-3">
+                <label for="investment_filter" class="form-label">Investissement</label>
+                <input type="number" step="0.01" class="form-control" id="investment_filter" name="investment_filter" value="{{ investment_filter or '' }}" placeholder="Ex: 5000 CFA">
+            </div>
+            <div class="col-12 mt-3">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Rechercher</button>
+                <a href="{{ url_for('shareholders') }}" class="btn btn-secondary"><i class="fas fa-undo"></i> Actualiser</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Liste des actionnaires -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h3 class="card-title">Actionnaires</h3>
+        {% if shareholders %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Prénom</th>
+                    <th style="border-right: solid 1px;">Nom</th>
+                    <th style="border-right: solid 1px;">Adresse</th>
+                    <th style="border-right: solid 1px;">Téléphone</th>
+                    <th style="border-right: solid 1px;">Investissement</th>
+                    <th style="border-right: solid 1px;">% de Gain</th>
+                    <th style="border-right: solid 1px;">Gain</th>
+                    <th style="border-right: solid 1px;">Gain Total</th>
+                    <th style="border-right: solid 1px;">Date</th>
+                    <th ></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for shareholder in shareholders %}
+                <tr>
+                    <td >{{ shareholder.first_name }}</td>
+                    <td style="border-right: solid 1px;">{{ shareholder.last_name }}</td>
+                    <td style="border-right: solid 1px;">{{ shareholder.address or 'N/A' }}</td>
+                    <td style="border-right: solid 1px;">{{ shareholder.phone or 'N/A' }}</td>
+                    <td style="border-right: solid 1px;">{{ shareholder.investment }} CFA</td>
+                    <td style="border-right: solid 1px;">{{ shareholder.gain_percentage }}%</td>
+                    <td style="border-right: solid 1px;">{{ shareholder.gain_amount }} CFA</td>
+                    <td style="border-right: solid 1px;">{{ (shareholder.investment + shareholder.gain_amount) | round(2) }} CFA</td>
+                    <td style="border-right: solid 1px;">{{ format_date(shareholder.created_at) }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_shareholder', id=shareholder.id) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i> Modifier</a>|
+                        <a href="{{ url_for('delete_shareholder', id=shareholder.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Voulez-vous vraiment supprimer cet actionnaire ?');"><i class="fas fa-trash"></i> Supprimer</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">Aucun actionnaire trouvé.</p>
+        {% endif %}
+        <a href="{{ url_for('add_shareholder') }}" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter un Actionnaire</a>
+    </div>
+</div>
+
+<!-- Totaux -->
+<div class="card">
+    <div class="card-body">
+        <h3 class="card-title">Totaux</h3>
+        <p><strong>Total Investissement:</strong><strong style="font-size: 30px;"> {{ total_investment }} CFA</strong> </p>
+        <p><strong>Total Gains:</strong> {{ total_gains }} CFA</p>
+    </div>
+</div>
+{% endblock %}

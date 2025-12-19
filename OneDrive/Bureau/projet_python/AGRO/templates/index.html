@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de Bord{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4"><i class="fas fa-tachometer-alt me-2"></i>Tableau de Bord - {{ project.name }}</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <a href="{{ url_for('add_project') }}" class="btn btn-primary mb-3"><i class="fas fa-plus me-2"></i>Ajouter un Projet</a>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-money-check fa-2x mb-2" style="color: #2e7d32;"></i>
+                    <h5 class="card-title">Investissement</h5>
+                    <p class="card-text">{{ total_investment }} CFA</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-shopping-cart fa-2x mb-2" style="color: #d32f2f;"></i>
+                    <h5 class="card-title">Total Ventes</h5>
+                    <p class="card-text">{{ total_sales }} CFA</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-money-bill-wave fa-2x mb-2" style="color: #0288d1;"></i>
+                    <h5 class="card-title">Total Dépenses</h5>
+                    <p class="card-text">{{ total_expenses }} CFA</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-money-check fa-2x mb-2" style="color: #1c05a0;"></i>
+                    <h5 class="card-title">Gain Actionnaires</h5>
+                    <p class="card-text">{{ total_gains }} CFA</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Progress Bars -->
+    <div class="mt-4">
+        <div class="mb-3">
+            <div class="progress-label" style="font-weight: bold;">
+                Investissement Total: {{ total_investment }}CFA <br> Somme Nécessaire: {{ required_amount }}CFA
+            </div>
+            
+        </div>
+        <div class="mb-3">
+            <div class="progress-label" style="font-weight: bold;">
+                Pourcentage de la Somme Nécessaire( {{ required_amount }}CFA )
+            </div>
+            <div class="progress">
+                <div class="progress-bar bg-success" role="progressbar" 
+                     style="width: {% if required_amount > 0 %}{{ (total_investment / required_amount * 100) | round(2) }}%{% else %}0%{% endif %}" 
+                     aria-valuenow="{% if required_amount > 0 %}{{ (total_investment / required_amount * 100) | round(2) }}{% else %}0{% endif %}" 
+                     aria-valuemin="0" aria-valuemax="100">
+                    {% if required_amount > 0 %}{{ (total_investment / required_amount * 100) | round(2) }}%{% else %}0%{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Liste des projets créés par l'utilisateur -->
+    <div class="mt-4">
+        <h2><i class="fas fa-project-diagram me-2"></i>Mes Projets</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Projet</th>
+                    <th>Somme Nécessaire (CFA)</th>
+                    <th>Somme Investie (CFA)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for proj in user_projects %}
+                <tr>
+                    <td>{{ proj.name }}</td>
+                    <td>{{ proj.required_amount }}</td>
+                    <td>{{ proj.total_investment }}</td>
+                    <td>
+                        <a href="{{ url_for('delete_project', id=proj.id) }}" class="btn btn-sm btn-danger" 
+                           onclick="return confirm('Voulez-vous vraiment supprimer le projet {{ proj.name }} ?');">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center">Aucun projet créé.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

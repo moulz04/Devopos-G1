@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Dépenses{% endblock %}
+
+{% block content %}
+<h1 class="text-center my-4"><i class="fas fa-money-bill"></i> Dépenses</h1>
+<div class="mb-3">
+    <a href="{{ url_for('add_expense') }}" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter une dépense</a>
+</div>
+<div class="mb-3">
+    <form method="GET" class="row g-3">
+        <div class="col-md-4">
+            <input type="date" class="form-control" name="date_filter" value="{{ request.args.get('date_filter', '') }}">
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" name="invoice_filter" placeholder="Numéro de facture" value="{{ request.args.get('invoice_filter', '') }}">
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Filtrer</button>
+        </div>
+    </form>
+</div>
+<div class="card">
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Libellé</th>
+                    <th>Quantité</th>
+                    <th>Prix unitaire</th>
+                    <th>Prix total</th>
+                    <th>Numéro de facture</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense.label }}</td>
+                    <td>{{ expense.quantity }}</td>
+                    <td>{{ expense.unit_price }} CFA</td>
+                    <td>{{ expense.total_price }} CFA</td>
+                    <td>{{ expense.invoice_number }}</td>
+                    <td>{{ format_date(expense.expense_date) }}</td>
+                    <td>
+                        <a href="{{ url_for('expense_invoice', id=expense.id) }}" class="btn btn-sm btn-info"><i class="fas fa-file-invoice"></i> Facture</a>
+                        <a href="{{ url_for('edit_expense', id=expense.id) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i> Modifier</a>
+                        <a href="{{ url_for('delete_expense', id=expense.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Voulez-vous vraiment supprimer cette dépense ?');"><i class="fas fa-trash"></i> Supprimer</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center">Aucune dépense trouvée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

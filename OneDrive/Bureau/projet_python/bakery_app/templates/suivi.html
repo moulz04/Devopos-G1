@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% block title %}Suivi des Ventes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-chart-line"></i> Suivi des Ventes</h2>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">
+        Ajouter Suivi
+    </button>
+</div>
+
+<!-- Modal d'ajout / modification -->
+<div class="modal fade" id="addModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form method="POST" id="suiviForm">
+                {{ form.hidden_tag() }}
+                <input type="hidden" name="edit_id" id="edit_id" value="">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalTitle">Ajouter un Suivi de Vente</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <!-- Agent et Date -->
+                        <div class="col-md-6">
+                            {{ form.agent_id.label(class="form-label fw-bold") }}
+                            {{ form.agent_id(class="form-control", id="modal_agent_id") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.date.label(class="form-label fw-bold") }}
+                            {{ form.date(class="form-control", id="modal_date") }}
+                        </div>
+
+                        <!-- Pain 500g -->
+                        <div class="col-md-3">
+                            <label>Pain 500g Matin</label>
+                            <input type="number" name="pain500_matin" id="pain500_matin" class="form-control" value="0" min="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label>Pain 500g Soir</label>
+                            <input type="number" name="pain500_soir" id="pain500_soir" class="form-control" value="0" min="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label>Retour 500g</label>
+                            <input type="number" name="retour500" id="retour500" class="form-control" value="0" min="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="text-success fw-bold">Total Vendu 500g</label>
+                            <input type="number" id="total_vendu500" class="form-control text-success fw-bold" readonly>
+                        </div>
+
+                        <!-- Pain 1kg -->
+                        <div class="col-md-3">
+                            <label>Pain 1kg Matin</label>
+                            <input type="number" name="pain1k_matin" id="pain1k_matin" class="form-control" value="0" min="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label>Pain 1kg Soir</label>
+                            <input type="number" name="pain1k_soir" id="pain1k_soir" class="form-control" value="0" min="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label>Retour 1kg</label>
+                            <input type="number" name="retour1k" id="retour1k" class="form-control" value="0" min="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="text-success fw-bold">Total Vendu 1kg</label>
+                            <input type="number" id="total_vendu1k" class="form-control text-success fw-bold" readonly>
+                        </div>
+
+                        <!-- Ration -->
+                        <div class="col-md-6">
+                            {{ form.ration_source.label(class="form-label fw-bold") }}
+                            {{ form.ration_source(class="form-control", id="ration_source") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label>Quantité Ration</label>
+                            <input type="number" name="ration_amount" id="ration_amount" class="form-control" value="0" min="0">
+                        </div>
+
+                        <!-- Prix unitaires -->
+                        <div class="col-md-6">
+                            <label>Prix Unitaire 500g (FCFA)</label>
+                            <input type="number" name="prix_unit500" id="prix_unit500" class="form-control" step="0.01" value="0">
+                        </div>
+                        <div class="col-md-6">
+                            <label>Prix Unitaire 1kg (FCFA)</label>
+                            <input type="number" name="prix_unit1k" id="prix_unit1k" class="form-control" step="0.01" value="0">
+                        </div>
+
+                        <!-- Résultats -->
+                        <div class="col-md-4">
+                            <label class="text-primary fw-bold">Prix Vente 500g</label>
+                            <input type="text" id="prix_vente500" class="form-control text-primary fw-bold bg-light" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-primary fw-bold">Prix Vente 1kg</label>
+                            <input type="text" id="prix_vente1k" class="form-control text-primary fw-bold bg-light" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-danger fw-bold fs-5">TOTAL VENTE</label>
+                            <input type="text" id="prix_vente_total" class="form-control text-danger fw-bold fs-5 bg-warning" readonly>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Avance (FCFA)</label>
+                            <input type="number" name="avance" id="avance" class="form-control" step="0.01" value="0">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-danger fw-bold fs-5">RELICA</label>
+                            <input type="text" id="relica" class="form-control text-danger fw-bold fs-5 bg-light" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-success">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Tableau des suivis -->
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h5>Historique des Suivis</h5>
+    </div><br>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Agent</th>
+                        <th>500g</th>
+                        <th>1kg</th>
+                        <th>Total Vente</th>
+                        <th>Avance</th>
+                        <th>Relica</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in followups %}
+                    <tr class="clickable-row" 
+                        data-id="{{ f.id }}"
+                        data-agent="{{ f.agent_id }}"
+                        data-date="{{ f.date.strftime('%Y-%m-%d') }}"
+                        data-p500m="{{ f.pain500_matin }}"
+                        data-p500s="{{ f.pain500_soir }}"
+                        data-r500="{{ f.retour500 }}"
+                        data-p1km="{{ f.pain1k_matin }}"
+                        data-p1ks="{{ f.pain1k_soir }}"
+                        data-r1k="{{ f.retour1k }}"
+                        data-ration-src="{{ f.ration_source }}"
+                        data-ration-amt="{{ f.ration_amount }}"
+                        data-pu500="{{ f.prix_unit500 }}"
+                        data-pu1k="{{ f.prix_unit1k }}"
+                        data-avance="{{ f.avance }}">
+                        <td>{{ f.date.strftime('%d/%m/%Y') }}</td>
+                        <td><strong>{{ f.agent_name }}</strong></td>
+                        <td>{{ f.total_vendu500 }}</td>
+                        <td>{{ f.total_vendu1k }}</td>
+                        <td class="text-success fw-bold">{{ f.prix_vente_total|round(2) }} FCFA</td>
+                        <td>{{ f.avance|round(2) }} FCFA</td>
+                        <td class="text-danger fw-bold">{{ f.relica|round(2) }} FCFA</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary edit-btn">
+                                Modifier
+                            </button>
+                            <form method="POST" style="display:inline;" onsubmit="return confirm('Supprimer ?')">
+                                <input type="hidden" name="followup_id" value="{{ f.id }}">
+                                <button type="submit" name="delete" class="btn btn-sm btn-danger">
+                                    Supprimer
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+// Ouvre le modal et pré-remplit avec les données
+document.querySelectorAll('.clickable-row').forEach(row => {
+    row.querySelector('.edit-btn').addEventListener('click', function() {
+        const data = this.closest('tr').dataset;
+
+        document.getElementById('modalTitle').textContent = 'Modifier le Suivi';
+        document.getElementById('edit_id').value = data.id;
+        document.getElementById('modal_agent_id').value = data.agent;
+        document.getElementById('modal_date').value = data.date;
+
+        document.getElementById('pain500_matin').value = data.p500m || 0;
+        document.getElementById('pain500_soir').value = data.p500s || 0;
+        document.getElementById('retour500').value = data.r500 || 0;
+        document.getElementById('pain1k_matin').value = data.p1km || 0;
+        document.getElementById('pain1k_soir').value = data.p1ks || 0;
+        document.getElementById('retour1k').value = data.r1k || 0;
+        document.getElementById('ration_source').value = data.rationSrc;
+        document.getElementById('ration_amount').value = data.rationAmt || 0;
+        document.getElementById('prix_unit500').value = data.pu500 || 0;
+        document.getElementById('prix_unit1k').value = data.pu1k || 0;
+        document.getElementById('avance').value = data.avance || 0;
+
+        calculateAll(); // Recalcule tout
+        new bootstrap.Modal(document.getElementById('addModal')).show();
+    });
+});
+
+// Réinitialiser le modal à l'ajout
+document.getElementById('addModal').addEventListener('hidden.bs.modal', function () {
+    document.getElementById('modalTitle').textContent = 'Ajouter un Suivi de Vente';
+    document.getElementById('edit_id').value = '';
+    document.getElementById('suiviForm').reset();
+    calculateAll();
+});
+</script>
+
+<!-- Inclure le JS de calcul auto que tu avais déjà -->
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

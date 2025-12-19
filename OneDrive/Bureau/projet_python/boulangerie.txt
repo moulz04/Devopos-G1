@@ -1,0 +1,55 @@
+application de suivi de boulangerie 
+
+-page AGENT: cette page permettra d'ajouter un Agent de distribution son nom comple, son adresse, son numero de telephone, avec les crud (modifier ou supprimer un agent)
+
+-page DEPENSE: cette page permettra  d'ajouter un depense , nom du depense et la somme depenser, permettre aussi la recherche de depense par date. chaque groupe de depence correspond a une date(journée). la somme total de la depence de ce jour et afficher au fur et et a messure que l'on ajoute une depence pendant cette date .Donc chaque lot de depence correspond a une date. permettre de modifier ou de supprimer une depence.Dans cette meme page, permettre de choir un mois et de savoir la somme total depencer durant ce mois. 
+
+-Page Absence: lister tous les agents déjà inscrite et permettre de cocher s'il sont absent suivant la date actuelle. faire un recapitulation pour compter le nombre d'absence d'un agent suivant le mois.
+
+-Page avance de salaire: permet de choisir un agent deja inscrit et lui  donner une avance sur son salaire suivant une  date a la quelle il a recu cette avance .Lister le agents qui ont pri une avance et faire la somme totale des avances. un agent peut avoir 0 ou plusieurs avance durant le mois . permettre la suppression.Permmettre de choisir un mois et de lister les agents avec la somme  global pour chaque agent et la somme global des avances pour ce mois. 
+
+-Page Suivi : dans cette page on gère les pains vendu par chaque Agent.Si appuit sur ajouter un suivit: Nous avons la liste des agents déjà inscrit puis le formulaire s'ouvre pour demander les infos suivantes:
+	-Renseigner la date qui est par default la date actuelle 
+	-Le nombre de pain500g pour le matin(0 par défaut)  
+	-le nombre de pain500g pour le soir(0 par défaut) 
+	-le nombre de pain1kg pour le matin(0 par défaut)  
+	-le nombre de pain1kg pour le soir(0 par défaut)
+	-Retour pain500g(0 par défaut) 
+	-Retour pain1kg(0 par défaut)   
+	-La ration(0 par défaut.  choisir si la ration doit sortir du nombre total de pain500g ou du nombre total de pain1kg ) 
+	-Ce champ affiche automatiquement le nombre total de pain500g[(pain500g 	 Matin + pain500g soir) - Retour pain500g] et y soustrait la ration si ration doit sortir du nombre total de pain500g.
+	-ce champ affiche automatiquement le nombre total de pain1kg[(pain1kg Matin + pain1kg soir) - Retour pain1kg] et y soustraire la ration si ration doit sortir du nombre total de pain1kg.
+	-prix Unitaire pain500g
+	-prix Unitaire pain1kg
+	-afficher automatiquement le prix de vente total pain500g(prix Unitaire pain500g * nombre total de pain1kg)
+	-afficher automatiquement le prix de vente total pain1kg(prix Unitaire pain1kg * nombre total de pain1kg)	 
+	-affiche automatique le prix de vente global (prix de vente total pain500g + prix de vente total pain1kg). Cette somme sera la somme que l'agent  doit verser cet agent a cette date. 
+	-Avance :une parti de la somme que l'agent doit verser ne doit pas etre superieure a au prix de vente global
+	-Relica :la somme qui reste (prix de vente global - Avance ). Si relica est superieure a 0, afficher dans une nouvelle page qui s'appelle gestion des relica le nom de l'agent, la date auquel a été enregistrer ce relica et la date, puis permettre deux actions pour cet agent  :
+						-faire une avance sur le relica ( afficher le relica restant (relica - avance sur le relica ) et avance et relica seront mise a jour dans la Page Suivi pour cet Agent) 
+						-Completer totalement le relica(donc relica deviendra 0 et avance sera mise a jour dans la Page Suivi pour ce Agent   )
+
+	-Page Tableau de bord : 
+		permettre de choir une date et afficher automatiquement:
+			-le nombre total de pain500g vendu a ce jour 
+			-le nombre total de pain1kg vendu a ce jour
+			-le nombre de ration total des agent  pour ce jour
+			-et tous ce que tu trouve necessaire d'y ajouter pour 				pour une vue global de la gestion du boulangerie  
+		permettre de choisir aussi un mois seulement et d'afficher les information
+			-Mettre la device de l'argent en fcf et les date en format j/mois/année.
+
+suivant la sécurité faire la page de sécurité une foit l'appli lancer  les actions seront:
+	-Se connecter ou s'inscrire en tant le propriete de la boulangerie( lui seul aura accès a la page tableau de bord). le propriétaire em s'inscrivant doit donner son username, son mot de passe, le nom de cette boulangerie qu'il veut suivre et en fin donner le super mot de passe qui est 1350022050 en se connectant il donne seulement le mot d'utilisateur et son mot de passe et donner le mon de sa boulangerie.C'est lui qui pourra inscrire un gestionnaire de la boulangerie et ensuite ce gestionnaire pourra se connecter pour gerer les agent mais il n'aura pas acces a la page Tableau de bord donc chaque Proprieter de boulangerie et lier a un gestionnaire. et un autre propriete de boulangerie peut s'inscrire et gerer sa propre boulangerie qui sera different des autres boulangeries . ne fait pas de hachage de mot de passe .
+
+permettre d'exporter les informations des pages en pdf 
+
+faire l'application web avec python, Flask et MySQL avec un designe jolie et moderne avec des icones  
+donner la structure des fichiers   
+	 
+
+
+
+
+
+
+	

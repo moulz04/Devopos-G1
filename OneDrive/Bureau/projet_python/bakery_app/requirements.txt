@@ -1,0 +1,7 @@
+Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Flask-WTF==1.2.1
+WTForms==3.1.2
+MySQL-connector-python==8.2.0
+ReportLab==4.0.7  # Pour export PDF
+Werkzeug==3.0.1

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Activités{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header"><i class="fas fa-calendar-check me-2"></i>Liste des Activités</div>
+    <div class="card-body">
+        <a href="{{ url_for('add_activity') }}" class="btn btn-primary mb-3"><i class="fas fa-plus me-2"></i>Ajouter Activité</a>
+        <form class="mb-3">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" class="form-control" name="team_filter" placeholder="Filtrer par équipe" value="{{ request.args.get('team_filter', '') }}">
+                </div>
+                <div class="col-md-6">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-search me-2"></i>Filtrer</button>
+                </div>
+            </div>
+        </form>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Équipe</th>
+                    <th>Commentaire</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for activity in activities %}
+                <tr>
+                    <td>{{ format_date(activity.activity_date) }}</td>
+                    <td>{{ format_time(activity.activity_time) }}</td>
+                    <td>{{ activity.team.name }}</td>
+                    <td>{{ activity.comment or 'N/A' }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_activity', id=activity.id) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit me-1"></i>Modifier</a>
+                        <a href="{{ url_for('delete_activity', id=activity.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Voulez-vous vraiment supprimer cette activité ?');"><i class="fas fa-trash me-1"></i>Supprimer</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

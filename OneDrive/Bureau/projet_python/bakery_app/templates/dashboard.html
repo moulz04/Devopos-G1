@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Tableau de Bord{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-tachometer-alt"></i> Tableau de Bord - {{ session.bakery_name }}</h2>
+    <a href="?export=pdf" class="btn btn-outline-primary"><i class="fas fa-file-pdf"></i> Exporter PDF</a>
+</div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="GET">
+            <div class="input-group">
+                <span class="input-group-text">Date</span>
+                <input type="date" name="date" value="{{ selected_date }}" class="form-control" onchange="this.form.submit()">
+            </div>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <form method="GET">
+            <div class="input-group">
+                <span class="input-group-text">Mois</span>
+                <input type="month" name="month" value="{{ selected_month }}" class="form-control" onchange="this.form.submit()">
+            </div>
+        </form>
+    </div>
+</div>
+{% if not is_month_view %}
+<!-- Vue par Date -->
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <i class="fas fa-bread-slice fa-3x text-primary mb-3"></i>
+                <h5>{{ total500 }} pains 500g vendus</h5>
+                <p class="text-muted">Le {{ selected_date }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <i class="fas fa-weight-hanging fa-3x text-success mb-3"></i>
+                <h5>{{ total1k }} pains 1kg vendus</h5>
+                <p class="text-muted">Le {{ selected_date }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <i class="fas fa-utensils fa-3x text-info mb-3"></i>
+                <h5>{{ total_rations }} rations total</h5>
+                <p class="text-muted">Le {{ selected_date }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <i class="fas fa-chart-bar fa-3x text-warning mb-3"></i>
+                <h5>{{ bilan_jour|round(2) }} FCFA</h5>
+                <p class="text-muted">Bilan du jour</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<!-- Vue par Mois -->
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <i class="fas fa-bread-slice fa-3x text-primary mb-3"></i>
+                <h5>{{ monthly_500 }} pains 500g vendus</h5>
+                <p class="text-muted">Mois {{ selected_month }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <i class="fas fa-weight-hanging fa-3x text-success mb-3"></i>
+                <h5>{{ monthly_1k }} pains 1kg vendus</h5>
+                <p class="text-muted">Mois {{ selected_month }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <i class="fas fa-calendar-times fa-3x text-danger mb-3"></i>
+                <h5>{{ total_absences_month }} absences</h5>
+                <p class="text-muted">Mois {{ selected_month }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <i class="fas fa-chart-bar fa-3x text-warning mb-3"></i>
+                <h5>{{ bilan_mois|round(2) }} FCFA</h5>
+                <p class="text-muted">Bilan mensuel</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+<div class="mt-4">
+    <a href="{{ url_for('add_manager') }}" class="btn btn-primary"><i class="fas fa-user-plus"></i> Ajouter un Gestionnaire</a>
+</div>
+{% endblock %}

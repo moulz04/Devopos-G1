@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2><i class="bi bi-pencil-square"></i> Éditer Zone</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label for="name" class="form-label">Nom de la Zone</label>
+        <input type="text" class="form-control" id="name" name="name" value="{{ zone.name }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="responsible_name" class="form-label">Nom Responsable</label>
+        <input type="text" class="form-control" id="responsible_name" name="responsible_name" value="{{ zone.responsible_name }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="grade" class="form-label">Grade</label>
+        <input type="text" class="form-control" id="grade" name="grade" value="{{ zone.grade }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="phone" class="form-label">Téléphone</label>
+        <input type="text" class="form-control" id="phone" name="phone" value="{{ zone.phone }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Mot de Passe</label>
+        <input type="password" class="form-control" id="password" name="password" value="{{ zone.password }}" required>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Mettre à Jour</button>
+</form>
+{% endblock %}

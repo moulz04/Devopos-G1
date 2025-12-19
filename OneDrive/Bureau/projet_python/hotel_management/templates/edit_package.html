@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Modifier Forfait - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<h2><i class="bi bi-pencil"></i> Modifier le forfait {{ package.name }}</h2>
+<form method="POST">
+    <div class="row">
+        <div class="col-md-6">
+            <label class="form-label">Nom du forfait</label>
+            <input type="text" name="name" class="form-control" value="{{ package.name }}" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Réduction (FCFA)</label>
+            <input type="number" name="discount" class="form-control" value="{{ package.discount }}" required min="0" step="0.01">
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-save"></i> Enregistrer</button>
+    <a href="{{ url_for('packages') }}" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left"></i> Retour</a>
+</form>
+{% endblock %}

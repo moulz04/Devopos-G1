@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Inscription - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width: 400px; margin: 0 auto;">
+    <h2><i class="bi bi-person-plus"></i> Inscription</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Nom d'utilisateur</label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Mot de passe (minimum 6 caractères)</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-person-plus"></i> S'inscrire</button>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary"><i class="bi bi-box-arrow-in-right"></i> Se connecter</a>
+    </form>
+</div>
+{% endblock %}

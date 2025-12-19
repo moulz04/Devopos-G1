@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Statistiques - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <h2><i class="bi bi-bar-chart"></i> Statistiques</h2>
+    
+    <!-- Résumé des revenus des désignations -->
+    <h3 class="mt-4" style="color: blue;"><strong>Résumé des revenus des désignations</strong></h3>
+    <p><strong style="color: blue;">Total des revenus des désignations :</strong> {{ total_designations_revenue | cfa }}</p>
+    
+    <!-- Liste des chambres avec coûts totaux des désignations -->
+    <h3 class="mt-4" style="color: blue;">Coûts des désignations par chambre</h3>
+    {% if room_designations %}
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Chambre</th>
+                    <th>Coût total des désignations</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in room_designations %}
+                    <tr>
+                        <td>{{ room.name }}</td>
+                        <td>{{ room.total_cost | cfa }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucune désignation enregistrée.</p>
+    {% endif %}
+    
+    <!-- Statistiques financières -->
+    <h3 class="mt-4">Statistiques financières</h3>
+    <div class="row">
+        <div class="col-md-4">
+            <h4 style="color: blue;"><strong>Revenus Totaux</strong></h4>
+            <p>Revenus (transactions + désignations) : {{ total_income | cfa }}</p>
+            <p>Dépenses : {{ total_expense | cfa }}</p>
+            <p>Net : {{ total_revenue | cfa }}</p>
+        </div>
+        <div class="col-md-4">
+            <h4 style="color: blue;">Revenus Hebdomadaires</h4>
+            <p>Revenus (transactions + désignations) : {{ weekly_income | cfa }}</p>
+            <p>Dépenses : {{ weekly_expense | cfa }}</p>
+        </div>
+        <div class="col-md-4">
+            <h4 style="color: blue;">Revenus Mensuels</h4>
+            <p>Revenus (transactions + désignations) : {{ monthly_income | cfa }}</p>
+            <p>Dépenses : {{ monthly_expense | cfa }}</p>
+        </div>
+        <div class="col-md-4">
+            <h4 style="color: blue;">Revenus Annuels</h4>
+            <p>Revenus (transactions + désignations) : {{ yearly_income | cfa }}</p>
+            <p>Dépenses : {{ yearly_expense | cfa }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

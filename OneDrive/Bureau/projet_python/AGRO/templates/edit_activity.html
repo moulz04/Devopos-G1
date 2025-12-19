@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Modifier Activité{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header"><i class="fas fa-calendar-check me-2"></i>Modifier Activité</div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('edit_activity', id=activity.id) }}">
+            <div class="mb-3">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" class="form-control" id="date" name="date" value="{{ activity.activity_date.strftime('%Y-%m-%d') }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="time" class="form-label">Heure</label>
+                <input type="time" class="form-control" id="time" name="time" value="{{ activity.activity_time.strftime('%H:%M') }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="team_id" class="form-label">Équipe</label>
+                <select class="form-control" id="team_id" name="team_id" required>
+                    {% for team in teams %}
+                    <option value="{{ team.id }}" {% if team.id == activity.team_id %}selected{% endif %}>{{ team.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="comment" class="form-label">Commentaire</label>
+                <textarea class="form-control" id="comment" name="comment">{{ activity.comment or '' }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Enregistrer</button>
+            <a href="{{ url_for('activities') }}" class="btn btn-secondary"><i class="fas fa-arrow-left me-2"></i>Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

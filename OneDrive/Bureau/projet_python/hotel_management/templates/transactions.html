@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Transactions - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <h2><i class="bi bi-cash-stack"></i> Gestion des Transactions</h2>
+    <form method="POST" class="mb-4">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Type</label>
+                <select name="type" class="form-select" required>
+                    <option value="income">Revenu</option>
+                    <option value="expense">Dépense</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Montant (FCFA)</label>
+                <input type="number" step="0.01" name="amount" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Raison</label>
+                <input type="text" name="reason" class="form-control" required>
+            </div>
+            <div class="col-md-12">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Ajouter</button>
+            </div>
+        </div>
+    </form>
+    {% if transactions %}
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Montant</th>
+                    <th>Raison</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                    <tr>
+                        <td>{{ transaction.type }}</td>
+                        <td>{{ transaction.amount | cfa }}</td>
+                        <td>{{ transaction.reason }}</td>
+                        <td>{{ transaction.date }}</td>
+                        <td>
+                            <a href="{{ url_for('edit_transaction', id=transaction.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
+                            <a href="{{ url_for('delete_transaction', id=transaction.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Voulez-vous supprimer cette transaction ?');"><i class="bi bi-trash"></i> Supprimer</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucune transaction enregistrée.</p>
+    {% endif %}
+</div>
+{% endblock %}

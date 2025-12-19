@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2><i class="bi bi-map"></i> Détail Zone: {{ zone.name }}</h2>
+<h4><i class="bi bi-person-badge"></i> Infos Responsable</h4>
+<p>Nom: {{ zone.responsible_name }}</p>
+<p>Grade: {{ zone.grade }}</p>
+<p>Téléphone: {{ zone.phone }}</p>
+
+<h4><i class="bi bi-check-circle"></i> Recrues Aptes</h4>
+<table class="table table-striped table-dark">
+    <thead>
+        <tr>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for recruit in apt_recruits %}
+        <tr>
+            <td>{{ recruit.first_name }}</td>
+            <td>{{ recruit.last_name }}</td>
+            <td>
+                <a href="{{ url_for('edit_recruit', recruit_id=recruit.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i> Éditer</a>
+                <a href="{{ url_for('delete_recruit', recruit_id=recruit.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Confirmer?')"><i class="bi bi-trash"></i> Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4><i class="bi bi-x-circle"></i> Recrues Inaptes</h4>
+<table class="table table-striped table-dark">
+    <thead>
+        <tr>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for recruit in inapt_recruits %}
+        <tr>
+            <td>{{ recruit.first_name }}</td>
+            <td>{{ recruit.last_name }}</td>
+            <td>
+                <a href="{{ url_for('edit_recruit', recruit_id=recruit.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i> Éditer</a>
+                <a href="{{ url_for('delete_recruit', recruit_id=recruit.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Confirmer?')"><i class="bi bi-trash"></i> Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

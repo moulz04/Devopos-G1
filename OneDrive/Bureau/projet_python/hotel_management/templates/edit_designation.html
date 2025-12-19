@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Modifier Désignation - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<h2><i class="bi bi-pencil"></i> Modifier la désignation</h2>
+<form method="POST">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-label">Chambre</label>
+            <select name="room_id" class="form-control" required>
+                <option value="">Sélectionner une chambre</option>
+                {% for room in rooms %}
+                <option value="{{ room.id }}" {% if room.id == designation.room_id %}selected{% endif %}>{{ room.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Forfait (optionnel)</label>
+            <select name="package_id" class="form-control">
+                <option value="">Aucun forfait</option>
+                {% for package in packages %}
+                <option value="{{ package.id }}" {% if package.id == designation.package_id %}selected{% endif %}>{{ package.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Nom du client</label>
+            <input type="text" name="client_name" class="form-control" value="{{ designation.client_name }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Date de début</label>
+            <input type="date" name="start_date" class="form-control" value="{{ designation.start_date | date }}" required>
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-md-3">
+            <label class="form-label">Type de durée</label>
+            <select name="duration_type" class="form-control" required>
+                <option value="nights" {% if designation.duration_type == 'nights' %}selected{% endif %}>Nuits</option>
+                <option value="week" {% if designation.duration_type == 'week' %}selected{% endif %}>Semaine</option>
+                <option value="month" {% if designation.duration_type == 'month' %}selected{% endif %}>Mois</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Nombre de nuits</label>
+            <input type="number" name="duration_value" class="form-control" value="{{ designation.duration_value }}" min="1">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Date de fin</label>
+            <input type="date" name="end_date" class="form-control" value="{{ designation.end_date | date }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Coût total (FCFA)</label>
+            <input type="number" name="total_cost" class="form-control" value="{{ designation.total_cost }}" min="0" step="0.01">
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-save"></i> Enregistrer</button>
+    <a href="{{ url_for('designations') }}" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left"></i> Retour</a>
+</form>
+{% endblock %}

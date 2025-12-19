@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Chambres - Gestion d'Hôtel{% endblock %}
+{% block content %}
+<h2><i class="bi bi-door-open"></i> Gestion des chambres</h2>
+<form method="POST" enctype="multipart/form-data" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-label">Nom</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Nombre de chambres</label>
+            <input type="number" name="num_rooms" class="form-control" required min="1">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Prix par nuit (FCFA)</label>
+            <input type="number" name="price_per_night" class="form-control" required min="0" step="0.01">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Étage</label>
+            <input type="number" name="floor" class="form-control" required>
+        </div>
+    </div>
+    <div class="mb-3 mt-3">
+        <label class="form-label">Photos</label>
+        <input type="file" name="photos" class="form-control" multiple accept="image/*">
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-plus"></i> Ajouter</button>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Nombre de chambres</th>
+            <th>Prix par nuit (FCFA)</th>
+            <th>Étage</th>
+            <th>Photos</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for room in rooms %}
+        <tr>
+            <td>{{ room.name }}</td>
+            <td>{{ room.num_rooms }}</td>
+            <td>{{ room.price_per_night | cfa }}</td>
+            <td>{{ room.floor }}</td>
+            <td>
+                {% if room.photos %}
+                    {% for photo in room.photos.split(',') %}
+                    <img src="{{ url_for('static', filename=photo.split('static/')[1]) }}" alt="Photo" style="max-width: 100px; margin-right: 5px;">
+                    {% endfor %}
+                {% else %}
+                    Aucune photo
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('edit_room', id=room.id) }}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i> Modifier</a>
+                <a href="{{ url_for('delete_room', id=room.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette chambre ?');"><i class="bi bi-trash"></i> Supprimer</a>
+                <a href="{{ url_for('share_room_photos', id=room.id) }}" class="btn btn-info btn-sm"><i class="bi bi-whatsapp"></i> Partager</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">Aucune chambre disponible.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

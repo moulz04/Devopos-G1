@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Ajouter Actionnaire{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header"><i class="fas fa-users me-2"></i>Ajouter Actionnaire</div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label"><i class="fas fa-user me-2"></i>Prénom</label>
+                <input type="text" class="form-control" name="first_name" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label"><i class="fas fa-user me-2"></i>Nom</label>
+                <input type="text" class="form-control" name="last_name" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label"><i class="fas fa-map-marker-alt me-2"></i>Adresse</label>
+                <input type="text" class="form-control" name="address">
+            </div>
+            <div class="mb-3">
+                <label class="form-label"><i class="fas fa-phone me-2"></i>Téléphone</label>
+                <input type="text" class="form-control" name="phone">
+            </div>
+            <div class="mb-3">
+                <label class="form-label"><i class="fas fa-coins me-2"></i>Investissement (CFA)</label>
+                <input type="number" class="form-control" name="investment" step="0.01" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label"><i class="fas fa-percentage me-2"></i>Pourcentage de Gain</label>
+                <input type="number" class="form-control" name="gain_percentage" step="0.01" required>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Ajouter</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
